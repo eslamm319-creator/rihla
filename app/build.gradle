@@ -1,0 +1,36 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.rihla.almaarifa'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.rihla.almaarifa'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+        // اختياري: رابط مجلد النسخة المنشورة على الإنترنت (فيه version.json) ليتحقق التطبيق من وجود إصدار أحدث.
+        // مثال: "https://USERNAME.github.io/rihlat-app/"
+        buildConfigField 'String', 'UPDATE_URL', '""'
+        // رابط صفحة تنزيل الإصدار الجديد (يفتحه زر "تنزيل التحديث")
+        buildConfigField 'String', 'DOWNLOAD_URL', '""'
+    }
+
+    buildFeatures { buildConfig true }
+
+    buildTypes {
+        release { minifyEnabled false }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
